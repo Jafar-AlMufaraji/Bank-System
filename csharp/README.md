@@ -15,7 +15,7 @@ Five fictional clients start with a combined balance of $21,950. Their names, nu
 - Search clients by account, name or phone. Double-click a client to edit their details. Delete archives a zero-balance account and preserves transaction history.
 - Choose Deposit, Withdraw or Transfer. Enter a positive USD amount with at most two decimal places and check the confirmation before continuing.
 - History shows receipts. Reports exports an Excel workbook with clients and movements or a PDF of account balances. Exports include names and phone numbers.
-- Use the workspace button to collapse navigation. The narrow layout hides the phone column. Open Edit to see the phone number.
+- The workspace starts collapsed. Use the top sidebar button to expand or collapse navigation, or to open the menu in narrow windows. The narrow layout hides the phone column. Open Edit to see the phone number.
 
 ## Checks
 

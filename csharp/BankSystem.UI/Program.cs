@@ -76,7 +76,8 @@ internal sealed class Workspace : Form
     readonly Banking bank;
     readonly string user = WindowsIdentity.GetCurrent().Name;
     readonly string[] pages = ["Dashboard", "Clients", "Transactions", "History", "Reports", "Settings"];
-    bool dark, collapsed, signed, busy, initialized;
+    bool collapsed = true;
+    bool dark, signed, busy, initialized;
     string page = "Dashboard", message = "";
     Color bg => dark ? Hex(0x0c1527) : Hex(0xf3f5fb);
     Color paper => dark ? Hex(0x172844) : White;
@@ -154,7 +155,9 @@ internal sealed class Workspace : Form
         int nav = narrow ? 82 : 220;
         var rail = Put(this, new Panel { BackColor = Navy }, 0, 0, nav, H);
         LabelAt(rail, narrow ? "BS" : "Bank System", narrow ? 20 : 24, 25, nav - 24, 45, 25, true, Gold);
-        Btn(rail, narrow ? "☰" : "☰   Workspace", 10, 85, nav - 20, 40, () => { if (W < 1000) ShowNavigation(); else { collapsed = !collapsed; Render(); } }, Navy, Hex(0xb4c3de), 15);
+        var toggle = Btn(rail, narrow ? "☰" : "☰   Workspace", 10, 85, nav - 20, 40, () => { if (W < 1000) ShowNavigation(); else { collapsed = !collapsed; Render(); } }, Navy, Hex(0xb4c3de), 15);
+        toggle.Name = "WorkspaceToggle";
+        toggle.AccessibleName = W < 1000 ? "Open navigation" : collapsed ? "Expand workspace" : "Collapse workspace";
         string[] icons = ["▦", "☷", "⇄", "◷", "▤", "⚙"];
         for (int i = 0; i < pages.Length; i++) { string s = pages[i]; var b = Btn(rail, narrow ? icons[i] : s, 12, 140 + i * 56, nav - 24, 48, () => Navigate(s), s == page ? Gold : Navy, s == page ? Navy : White, narrow ? 23 : 16); b.AccessibleName = s; b.Font = narrow ? new Font("Segoe UI Symbol", 21, GraphicsUnit.Pixel) : b.Font; }
         if (!narrow) LabelAt(rail, "●   SQL Server", 28, H - 122, 177, 35, 15, true, Gold);
@@ -393,7 +396,17 @@ internal sealed class Workspace : Form
             Application.DoEvents();
             using var b = new Bitmap(Width, Height); DrawToBitmap(b, new Rectangle(Point.Empty, Size)); b.Save(Path.Combine(dir, name + ".png"));
         }
-        Grab("login"); OpenSession(); Grab("dashboard"); Navigate("Clients"); Grab("clients");
+        Grab("login");
+        ClientSize = new Size(1280, 820);
+        OpenSession();
+        Button Toggle() => (Button)Controls.Find("WorkspaceToggle", true).Single();
+        if (Toggle().Parent!.Width != 82) throw new Exception("Workspace should start collapsed");
+        Grab("dashboard");
+        Toggle().PerformClick();
+        if (Toggle().Parent!.Width != 220) throw new Exception("Workspace did not expand");
+        Toggle().PerformClick();
+        if (Toggle().Parent!.Width != 82) throw new Exception("Workspace did not collapse");
+        Navigate("Clients"); Grab("clients");
         var find = Controls.OfType<TextBox>().Single(); find.Text = "100002"; if (grid!.RowCount != 1 || Selected().Account != "100002") throw new Exception("Search failed");
         Navigate("Reports"); Grab("reports"); WriteReport(Path.Combine(dir, "clients.pdf"), true); WriteReport(Path.Combine(dir, "clients.xlsx"), false);
         dark = true; ClientSize = new Size(690, 720); Navigate("Dashboard"); Grab("compact"); ClientSize = new Size(575, 620);

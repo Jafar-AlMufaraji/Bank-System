@@ -6,7 +6,7 @@
 
 Manage fictional clients, transfer funds and review transaction history in the Windows desktop application.
 
-**[Download v2.0.0 for Windows x64](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v2.0.0/Bank-System-v2.0.0-win-x64.exe)** · [SQL Server setup](#sql-server-setup) · [C++ edition](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v1.0.2)
+**[Download v2.0.1 for Windows x64](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v2.0.1/Bank-System-v2.0.1-win-x64.exe)** · [SQL Server setup](#sql-server-setup) · [C++ edition](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v1.0.2)
 
 **Microsoft SQL Server is required.** The download includes the .NET runtime.
 
@@ -24,7 +24,7 @@ For a named instance such as SQL Express, run these commands from the download f
 
 ~~~powershell
 $env:BANKSYSTEM_SERVER = '.\SQLEXPRESS'
-& '.\Bank-System-v2.0.0-win-x64.exe'
+& '.\Bank-System-v2.0.1-win-x64.exe'
 ~~~
 
 ## Try a transfer
@@ -38,7 +38,7 @@ $env:BANKSYSTEM_SERVER = '.\SQLEXPRESS'
 - **Clients** supports search by name, account number or phone. Archive zero-balance clients while retaining their transaction history.
 - **Transactions** records deposits, withdrawals and transfers. SQL Server row versions detect conflicting changes.
 - **Reports** exports balances to PDF and client records and transaction history to Excel.
-- **Display** switches between light and dark themes. The sidebar collapses for narrow windows.
+- **Display** switches between light and dark themes. The workspace starts collapsed. Use the top sidebar button to expand or collapse it. In narrow windows, the same button opens the navigation menu.
 
 <details>
 <summary>Compact dashboard in dark mode</summary>
@@ -51,7 +51,7 @@ $env:BANKSYSTEM_SERVER = '.\SQLEXPRESS'
 
 | Edition | Windows x64 | Source |
 | --- | --- | --- |
-| [v2.0.0](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v2.0.0) · C# Windows Forms and SQL Server | [Desktop EXE](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v2.0.0/Bank-System-v2.0.0-win-x64.exe) | [Visual Studio solution](csharp/Bank-System.slnx) · [Build and test guide](csharp/) |
+| [v2.0.1](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v2.0.1) · C# Windows Forms and SQL Server | [Desktop EXE](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v2.0.1/Bank-System-v2.0.1-win-x64.exe) | [Visual Studio solution](csharp/Bank-System.slnx) · [Build and test guide](csharp/) |
 | [v1.0.2](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v1.0.2) · C++ console and text files | [Console EXE](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v1.0.2/Bank-System-v1.0.2-win-x64.exe) | [C++ project](cpp/) · [Original guide](https://github.com/Jafar-AlMufaraji/Bank-System/blob/v1.0.2/README.md) |
 
 The editions store their data separately. The desktop app does not import the console data file.
