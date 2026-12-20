@@ -5,5 +5,5 @@ cpp/*.sln -text
 cpp/*.vcxproj* -text
 
 *.png binary
-csharp/**/*.cs linguist-language=C# linguist-detectable
+*.cs linguist-language=C# linguist-detectable -linguist-vendored -linguist-generated
 cpp/**/*.cpp linguist-language=C++ linguist-detectable
