@@ -1,0 +1,15 @@
+Clients.txt
+0
+/artifacts/
+.vs/
+Debug/
+Release/
+x64/
+x86/
+*.exe
+*.lnk
+*.user
+*.suo
+*.obj
+*.pdb
+*.log

@@ -1,0 +1,5 @@
+* text=auto
+*.md text eol=lf
+cpp/*.cpp -text
+cpp/*.sln -text
+cpp/*.vcxproj* -text
