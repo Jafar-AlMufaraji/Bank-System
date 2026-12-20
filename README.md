@@ -2,7 +2,9 @@
 
 # Bank System
 
-A Windows desktop application for managing fictional clients, transferring funds and reviewing transaction history.
+**[C# · Windows Forms](csharp/) &nbsp; · &nbsp; [C++ · Console](cpp/)**
+
+Manage fictional clients, transfer funds and review transaction history in the Windows desktop application.
 
 **[Download v2.0.0 for Windows x64](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v2.0.0/Bank-System-v2.0.0-win-x64.exe)** · [SQL Server setup](#sql-server-setup) · [C++ edition](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v1.0.2)
 
