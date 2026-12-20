@@ -3,3 +3,7 @@
 cpp/*.cpp -text
 cpp/*.sln -text
 cpp/*.vcxproj* -text
+
+*.png binary
+csharp/**/*.cs linguist-language=C# linguist-detectable
+cpp/**/*.cpp linguist-language=C++ linguist-detectable

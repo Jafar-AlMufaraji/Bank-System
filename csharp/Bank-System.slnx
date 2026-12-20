@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="BankSystem.Core/BankSystem.Core.csproj" />
+  <Project Path="BankSystem.Data/BankSystem.Data.csproj" />
+  <Project Path="BankSystem.Services/BankSystem.Services.csproj" />
+  <Project Path="BankSystem.Tests/BankSystem.Tests.csproj" />
+  <Project Path="BankSystem.UI/BankSystem.UI.csproj" />
+</Solution>

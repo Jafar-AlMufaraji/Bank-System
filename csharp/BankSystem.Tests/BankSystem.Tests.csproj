@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net11.0</TargetFramework>
+  <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+
+ </PropertyGroup>
+ <ItemGroup>
+ <ProjectReference Include="../BankSystem.Services/BankSystem.Services.csproj" />
+ <ProjectReference Include="../BankSystem.Core/BankSystem.Core.csproj" />
+ <ProjectReference Include="../BankSystem.Data/BankSystem.Data.csproj" />
+ <PackageReference Include="xunit" Version="2.9.2" />
+ <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+ <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+ </ItemGroup>
+</Project>

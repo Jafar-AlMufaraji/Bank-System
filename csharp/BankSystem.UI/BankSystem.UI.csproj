@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net11.0-windows</TargetFramework>
+  <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  <UseWindowsForms>true</UseWindowsForms><OutputType>WinExe</OutputType><ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode><Version>2.0.0</Version><AssemblyName>Bank System</AssemblyName><RootNamespace>BankSystem.UI</RootNamespace>
+ </PropertyGroup>
+ <ItemGroup>
+ <ProjectReference Include="../BankSystem.Services/BankSystem.Services.csproj" />
+ <ProjectReference Include="../BankSystem.Core/BankSystem.Core.csproj" />
+ <ProjectReference Include="../BankSystem.Data/BankSystem.Data.csproj" />
+ <PackageReference Include="ClosedXML" Version="0.105.0" />
+ <PackageReference Include="PDFsharp-GDI" Version="6.2.2" />
+ </ItemGroup>
+</Project>

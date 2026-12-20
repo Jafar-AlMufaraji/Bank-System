@@ -1,50 +1,59 @@
+<div align="center">
+
 # Bank System
 
-**v1.0.2 · Five sample clients · C++ console application for Windows**
+A Windows desktop application for managing fictional clients, transferring funds and reviewing transaction history.
 
-Manage client records, process deposits and withdrawals, and view the combined balance of all accounts. Changes are saved locally between sessions.
+**[Download v2.0.0 for Windows x64](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v2.0.0/Bank-System-v2.0.0-win-x64.exe)** · [SQL Server setup](#sql-server-setup) · [C++ edition](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v1.0.2)
 
-**[Download for Windows x64](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v1.0.2/Bank-System-v1.0.2-win-x64.exe)** · [Release notes](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v1.0.2) · [Source code](cpp/Bank%20System.cpp)
+**Microsoft SQL Server is required.** The download includes the .NET runtime.
 
-## Get started
+<img src="docs/images/dashboard.png" width="880" alt="Light dashboard displaying the five starting clients, balances and transaction shortcuts.">
 
-Download the unsigned EXE into a new writable folder and run it. The C++ runtime is included. The first launch creates Clients.txt beside the program with five fictional records. An existing file, including an empty one, is preserved. Keep Bank System in a separate folder from any other program that uses Clients.txt.
+</div>
 
-| Main menu | Action |
-| --- | --- |
-| 1 | List all clients |
-| 2 | Add a client |
-| 3 | Delete a client |
-| 4 | Update a client record |
-| 5 | Find a client by account number |
-| 6 | Deposit, withdraw or view total balances |
-| 7 | Exit |
+## SQL Server setup
 
-## Try a transaction
+1. Start a local Microsoft SQL Server instance. The app uses the default instance (`.`) unless you set `BANKSYSTEM_SERVER`.
+2. Run the unsigned executable and select **Sign in with Windows**. The app connects with your current Windows identity. First use requires permission to create the database and its tables.
+3. Use a dedicated training environment. The app creates **BankSystemV2** if missing and adds five fictional clients to an empty client table. The starting total is **$21,950.00**.
 
-Choose **1** to list all five clients, or **5** and enter **100001** to find Adam Kareem. No sign-in is required. To keep previous balances, copy your existing Clients.txt beside the new executable before the first run.
+For a named instance such as SQL Express, run these commands from the download folder in PowerShell.
 
-| Account | Client | Starting balance |
-| --- | --- | ---: |
-| 100001 | Adam Kareem | 1,000 |
-| 100002 | Sara Ali | 2,500 |
-| 100003 | Omar Sami | 750 |
-| 100004 | Noor Hassan | 5,200 |
-| 100005 | Zaid Karim | 12,500 |
+~~~powershell
+$env:BANKSYSTEM_SERVER = '.\SQLEXPRESS'
+& '.\Bank-System-v2.0.0-win-x64.exe'
+~~~
 
-1. Choose **6** for transactions, then **1** to deposit.
-2. Enter account **100001**, deposit **250** and confirm with **Y**. The balance becomes **1,250**.
-3. Return to the transactions menu and choose **2** to withdraw **50**. Confirm to bring the balance to **1,200**.
-4. Restart the program and use **5** on the main menu to check the saved balance.
+## Try a transfer
 
-## Build with Visual Studio
+1. Open **Clients** and search for `100001` or `Adam Kareem`.
+2. Open **Transactions**, choose **Transfer**, and move $100 from account 100001 to 100002. Review both account numbers before confirming.
+3. On a fresh database the balances become $900 and $2,600. The combined balance stays at $21,950. Open **History** to view the receipt.
 
-1. Install Visual Studio Community 2026 with Desktop development with C++, the v145 toolset and a Windows SDK.
-2. Build the project. The executable will initialize its own data on first launch. [Sample records](cpp/Clients.example.txt) show the file format.
-3. Open [Bank System.sln](cpp/Bank%20System.sln), select **Release** and **x64**, then press **Ctrl+F5**.
+## Workspace
 
-## Scope and limitations
+- **Clients** supports search by name, account number or phone. Archive zero-balance clients while retaining their transaction history.
+- **Transactions** records deposits, withdrawals and transfers. SQL Server row versions detect conflicting changes.
+- **Reports** exports balances to PDF and client records and transaction history to Excel.
+- **Display** switches between light and dark themes. The sidebar collapses for narrow windows.
 
-This educational project stores client information and PINs in plain text. Use fictional data only. Enter positive numeric amounts and avoid editing the data file manually. The application expects five fields per line separated by `#//#`.
+<details>
+<summary>Compact dashboard in dark mode</summary>
 
-If the list is empty, check the file beside the executable. To start over without losing records, copy only the EXE into a fresh folder.
+<img src="docs/images/compact.png" width="550" alt="Dark dashboard with compact navigation and a narrower account table.">
+
+</details>
+
+## Editions
+
+| Edition | Windows x64 | Source |
+| --- | --- | --- |
+| [v2.0.0](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v2.0.0) · C# Windows Forms and SQL Server | [Desktop EXE](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v2.0.0/Bank-System-v2.0.0-win-x64.exe) | [Visual Studio solution](csharp/Bank-System.slnx) · [Build and test guide](csharp/) |
+| [v1.0.2](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v1.0.2) · C++ console and text files | [Console EXE](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v1.0.2/Bank-System-v1.0.2-win-x64.exe) | [C++ project](cpp/) · [Original guide](https://github.com/Jafar-AlMufaraji/Bank-System/blob/v1.0.2/README.md) |
+
+The editions store their data separately. The desktop app does not import the console data file.
+
+## Intended use
+
+This is an educational simulation. Use fictional records only. Windows authentication controls the SQL connection. The application has no separate staff passwords or role management. Exported reports contain client details.
