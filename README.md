@@ -1,14 +1,14 @@
 # Bank System
 
-**v1.0.1 · Five sample clients · C++ console application for Windows**
+**v1.0.2 · Five sample clients · C++ console application for Windows**
 
 Manage client records, process deposits and withdrawals, and view the combined balance of all accounts. Changes are saved locally between sessions.
 
-**[Download for Windows x64](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v1.0.1/Bank-System-v1.0.1-win-x64.zip)** · [Release notes](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v1.0.1) · [Source code](cpp/Bank%20System.cpp)
+**[Download for Windows x64](https://github.com/Jafar-AlMufaraji/Bank-System/releases/download/v1.0.2/Bank-System-v1.0.2-win-x64.exe)** · [Release notes](https://github.com/Jafar-AlMufaraji/Bank-System/releases/tag/v1.0.2) · [Source code](cpp/Bank%20System.cpp)
 
 ## Get started
 
-Extract the full ZIP into a new writable folder. Open **Bank-System.exe** from that folder and keep **Clients.txt** beside it. The unsigned executable includes the C++ runtime. If you launch it from a terminal, first change to the extracted folder.
+Download the unsigned EXE into a new writable folder and run it. The C++ runtime is included. The first launch creates Clients.txt beside the program with five fictional records. An existing file, including an empty one, is preserved. Keep Bank System in a separate folder from any other program that uses Clients.txt.
 
 | Main menu | Action |
 | --- | --- |
@@ -22,7 +22,7 @@ Extract the full ZIP into a new writable folder. Open **Bank-System.exe** from t
 
 ## Try a transaction
 
-The download includes five fictional clients. No sign-in is required.
+Choose **1** to list all five clients, or **5** and enter **100001** to find Adam Kareem. No sign-in is required. To keep previous balances, copy your existing Clients.txt beside the new executable before the first run.
 
 | Account | Client | Starting balance |
 | --- | --- | ---: |
@@ -40,11 +40,11 @@ The download includes five fictional clients. No sign-in is required.
 ## Build with Visual Studio
 
 1. Install Visual Studio Community 2026 with Desktop development with C++, the v145 toolset and a Windows SDK.
-2. For a fresh dataset, copy [Clients.example.txt](cpp/Clients.example.txt) to `cpp/Clients.txt`. Keep an existing data file if you want to retain its balances.
+2. Build the project. The executable will initialize its own data on first launch. [Sample records](cpp/Clients.example.txt) show the file format.
 3. Open [Bank System.sln](cpp/Bank%20System.sln), select **Release** and **x64**, then press **Ctrl+F5**.
 
 ## Scope and limitations
 
 This educational project stores client information and PINs in plain text. Use fictional data only. Enter positive numeric amounts and avoid editing the data file manually. The application expects five fields per line separated by `#//#`.
 
-The first release preserves the original source. MSVC reports a narrowing conversion in the text parser and missing return values on some paths in the delete, update and transaction functions.
+If the list is empty, check the file beside the executable. To start over without losing records, copy only the EXE into a fresh folder.

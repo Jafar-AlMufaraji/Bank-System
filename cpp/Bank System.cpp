@@ -1,3 +1,6 @@
+#define NOMINMAX
+#include <windows.h>
+#include <stdexcept>
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -5,7 +8,38 @@
 #include <iomanip>
 
 using namespace std;
-const string ClientsFileName = "Clients.txt";
+wstring ClientsFileName;
+
+void PrepareClients()
+{
+    wchar_t path[32768];
+    const DWORD length = GetModuleFileNameW(nullptr, path, 32768);
+    if (!length || length >= 32768)
+        throw runtime_error("Cannot locate the application directory.");
+    const wstring exe(path, length);
+    ClientsFileName = exe.substr(0, exe.find_last_of(L"\\/") + 1) + L"Clients.txt";
+
+    // An empty file can mean the last client was deliberately deleted.
+    HANDLE file = CreateFileW(ClientsFileName.c_str(), GENERIC_WRITE, 0, nullptr,
+                              CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE)
+    {
+        if (GetLastError() == ERROR_FILE_EXISTS) return;
+        throw runtime_error("Move Bank System to a writable folder and try again.");
+    }
+
+    static constexpr char initialClients[] =
+        "100001#//#1234#//#Adam Kareem#//#2025550101#//#1000\n"
+        "100002#//#4826#//#Sara Ali#//#2025550102#//#2500\n"
+        "100003#//#7351#//#Omar Sami#//#2025550103#//#750\n"
+        "100004#//#2964#//#Noor Hassan#//#2025550104#//#5200\n"
+        "100005#//#8517#//#Zaid Karim#//#2025550105#//#12500\n";
+    DWORD written = 0;
+    const bool saved = WriteFile(file, initialClients, sizeof(initialClients) - 1,
+                                 &written, nullptr) && written == sizeof(initialClients) - 1;
+    CloseHandle(file);
+    if (!saved) throw runtime_error("Could not initialize Clients.txt.");
+}
 
 
 void ShowMainMenue();
@@ -28,7 +62,7 @@ vector<string> SplitString(string S1, string Delim)
 
     vector<string> vString;
 
-    short pos = 0;
+    size_t pos = 0;
     string sWord; // define a string variable  
 
     // use find() function to get the position of the delimiters  
@@ -60,6 +94,8 @@ sClient ConvertLinetoRecord(string Line, string Seperator = "#//#")
 
     vClientData = SplitString(Line, Seperator);
 
+    if (vClientData.size() != 5)
+        throw runtime_error("Invalid record in Clients.txt. Expected five fields.");
     Client.AccountNumber = vClientData[0];
     Client.PinCode = vClientData[1];
     Client.Name = vClientData[2];
@@ -86,13 +122,14 @@ string ConvertRecordToLine(sClient Client, string Seperator = "#//#")
 
 }
 
-bool ClientExistsByAccountNumber(string AccountNumber, string FileName)
+bool ClientExistsByAccountNumber(string AccountNumber, const wstring& FileName)
 {
 
     vector <sClient> vClients;
 
     fstream MyFile;
-    MyFile.open(FileName, ios::in);//read Mode
+    MyFile.open(FileName.c_str(), ios::in);//read Mode
+    if (!MyFile) throw runtime_error("Cannot open Clients.txt beside Bank System.");
 
     if (MyFile.is_open())
     {
@@ -103,6 +140,8 @@ bool ClientExistsByAccountNumber(string AccountNumber, string FileName)
         while (getline(MyFile, Line))
         {
 
+            if (Line.empty()) continue;
+            if (Line.rfind("\xEF\xBB\xBF", 0) == 0) Line.erase(0, 3);
             Client = ConvertLinetoRecord(Line);
             if (Client.AccountNumber == AccountNumber)
             {
@@ -155,13 +194,14 @@ sClient ReadNewClient()
 
 }
 
-vector <sClient> LoadCleintsDataFromFile(string FileName)
+vector <sClient> LoadCleintsDataFromFile(const wstring& FileName)
 {
 
     vector <sClient> vClients;
 
     fstream MyFile;
-    MyFile.open(FileName, ios::in);//read Mode
+    MyFile.open(FileName.c_str(), ios::in);//read Mode
+    if (!MyFile) throw runtime_error("Cannot open Clients.txt beside Bank System.");
 
     if (MyFile.is_open())
     {
@@ -172,6 +212,8 @@ vector <sClient> LoadCleintsDataFromFile(string FileName)
         while (getline(MyFile, Line))
         {
 
+            if (Line.empty()) continue;
+            if (Line.rfind("\xEF\xBB\xBF", 0) == 0) Line.erase(0, 3);
             Client = ConvertLinetoRecord(Line);
 
             vClients.push_back(Client);
@@ -345,11 +387,12 @@ bool MarkClientForDeleteByAccountNumber(string AccountNumber, vector <sClient>& 
 
 }
 
-vector <sClient> SaveCleintsDataToFile(string FileName, vector <sClient> vClients)
+vector <sClient> SaveCleintsDataToFile(const wstring& FileName, vector <sClient> vClients)
 {
 
     fstream MyFile;
-    MyFile.open(FileName, ios::out);//overwrite
+    MyFile.open(FileName.c_str(), ios::out);//overwrite
+    if (!MyFile) throw runtime_error("Cannot open Clients.txt beside Bank System.");
 
     string DataLine;
 
@@ -377,10 +420,11 @@ vector <sClient> SaveCleintsDataToFile(string FileName, vector <sClient> vClient
 
 }
 
-void AddDataLineToFile(string FileName, string  stDataLine)
+void AddDataLineToFile(const wstring& FileName, string  stDataLine)
 {
     fstream MyFile;
-    MyFile.open(FileName, ios::out | ios::app);
+    MyFile.open(FileName.c_str(), ios::out | ios::app);
+    if (!MyFile) throw runtime_error("Cannot open Clients.txt beside Bank System.");
 
     if (MyFile.is_open())
     {
@@ -450,6 +494,7 @@ bool DeleteClientByAccountNumber(string AccountNumber, vector <sClient>& vClient
         return false;
     }
 
+    return false;
 }
 
 bool UpdateClientByAccountNumber(string AccountNumber, vector <sClient>& vClients)
@@ -489,6 +534,7 @@ bool UpdateClientByAccountNumber(string AccountNumber, vector <sClient>& vClient
         cout << "\nClient with Account Number (" << AccountNumber << ") is Not Found!";
         return false;
     }
+    return false;
 }
 
 bool DepositBalanceToClientByAccountNumber(string AccountNumber, double Amount, vector <sClient>& vClients)
@@ -520,6 +566,7 @@ bool DepositBalanceToClientByAccountNumber(string AccountNumber, double Amount, 
         return false;
     }
 
+    return false;
 }
 
 string ReadClientAccountNumber()
@@ -670,14 +717,14 @@ enum enMainMenueOptions { eListClients = 1, eAddNewClient = 2, eDeleteClient = 3
 void GoBackToMainMenue()
 {
     cout << "\n\nPress any key to go back to Main Menue...";
-    system("pause>0");
+    system("pause>nul");
     ShowMainMenue();
 
 }
 void GoBackToTransactionsMenue()
 {
     cout << "\n\nPress any key to go back to Transactions Menue...";
-    system("pause>0");
+    system("pause>nul");
     ShowTransactionsMenue();
 
 }
@@ -819,9 +866,19 @@ void ShowMainMenue()
 }
 
 int main()
-
 {
-    ShowMainMenue();
-    system("pause>0");
+    try
+    {
+        PrepareClients();
+        ShowMainMenue();
+    }
+    catch (const exception& error)
+    {
+        cerr << "Client file error: " << error.what()
+             << "\nCheck Clients.txt beside the executable.\n";
+        system("pause>nul");
+        return 1;
+    }
+    system("pause>nul");
     return 0;
 }
